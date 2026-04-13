@@ -1,0 +1,159 @@
+* {
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+}
+html{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+:root{
+    --bgcolor:black;  /* changes color everywhere in the website by changing only one line of code */
+    --primary-color:white;
+    --nav-padding: 15px 30px ;
+    --section-padding: 15px 30px;
+}
+body{
+    min-height:100vh;
+    width:100%;
+    background-color: var(--bgcolor);
+    color: var(--primary-color);
+}
+main{
+    min-height:100vh;
+    display:flex;
+    flex-direction: column;
+
+}
+nav{
+    padding: var(--nav-padding);
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    position : sticky;
+    top:0;
+    background-color: rgb(28, 28, 28);
+     z-index: 10;
+}
+nav button{
+    background-color: rgb(126, 164, 126);
+    border: white solid 2px;
+    padding: 10px 20px;
+    color: var(--primary-color);
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 100%;
+    font-weight: bold;
+}
+
+nav button:hover{
+    background-color: rgba(70, 99, 70, 0.8);
+}
+section{
+    height: 100%;
+    padding: var(--section-padding);
+    justify-content: space-between;
+   
+    flex: 1;
+    display: flex;
+    gap: 20px;
+}
+.task-column{
+    background-color: rgb(44, 42, 42);
+    flex:1;
+    padding: 20px;
+    display:flex;
+    flex-direction: column;
+    gap: 20px;
+    border-radius: 20px;
+    transition: all 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.heading{
+    width:100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+}
+.task{
+    background-color:rgb(65, 63, 63); 
+    padding: 10px;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+     cursor: grab;
+}
+.task button{
+    align-self: flex-end;
+    cursor: pointer;
+    border:none;
+    border-radius: 5px;
+    padding: 5px 10px;
+    outline: none;
+    background-color: rgba(126, 164, 126, 0.8);
+    border-color: black;
+}
+.task button:hover{
+    background-color: rgba(252, 13, 13, 0.8);
+    color: white;
+}
+.task-column.hover-over{
+    border: 2px dashed white;
+    scale:1.05;
+}
+
+.modal{
+    position: fixed;
+    top:0;
+    left:0;
+    height:100vh;
+    width:100%;
+    display:none;
+    align-items: center;
+    justify-content: center;
+
+}
+.modal.active{
+    display:flex;
+}
+.bg{
+    position:absolute;
+    height:100%;
+    width:100%;
+    background-color:transparent;
+    backdrop-filter: blur(5px);
+
+
+}
+.center{
+    background-color: rgb(28, 28, 28); 
+    padding: 30px;
+    border-radius: 10px;
+    display:flex;
+    flex-direction:column;
+    gap : 15px;
+    z-index:10;
+    color:white;
+}
+input,textarea{
+    padding: 10px;
+    background-color:rgb(74, 72, 72);
+    border-radius: 5px;
+    color:white;
+    border:none;
+    outline: none;
+    font-size: 100%;
+
+}
+
+button#addTask{
+    background-color:  rgba(126, 164, 126, 0.8);
+    border-color: white;
+    padding: 10px;
+    font-size: 100%;
+    font-weight: bold;
+    color: white;
+    border-radius: 8px;
+    cursor:pointer;
+    align-self:center;
+}
